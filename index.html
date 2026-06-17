@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>হিসাব — আপনার কথায় হিসাব রাখা হবে</title>
+<meta name="description" content="বাংলায় বলুন বা লিখুন, AI বাকিটা করে দেবে। হিসাব — একটি স্মার্ট খরচ ও আয়ের ট্র্যাকার অ্যাপ।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#0b3d91;
+    --blue:#1877f2;
+    --blue-bright:#3b9dff;
+    --ink:#0f1b2d;
+    --paper:#ffffff;
+    --mist:#f4f7fc;
+    --line:#e3e9f3;
+    --green:#16a34a;
+    --red:#e0334d;
+    --grey:#6b7785;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Hind Siliguri','Manrope',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    overflow-x:hidden;
+  }
+  .eng{font-family:'Manrope',sans-serif;}
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1120px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;color:var(--blue-deep);}
+  .brand-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(140deg,var(--blue),var(--blue-deep));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:1rem;
+    box-shadow:0 6px 16px -4px rgba(24,119,242,.55);
+  }
+  .nav-cta{
+    background:var(--blue);color:#fff;
+    padding:10px 22px;border-radius:999px;
+    font-weight:600;font-size:.95rem;
+    box-shadow:0 8px 20px -6px rgba(24,119,242,.6);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 24px -6px rgba(24,119,242,.7);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    max-width:1120px;margin:0 auto;
+    padding:88px 24px 60px;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:56px;
+    align-items:center;
+  }
+  .hero-bg-glow{
+    position:absolute;inset:-120px -160px auto auto;
+    width:480px;height:480px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(59,157,255,.30), transparent 70%);
+    filter:blur(10px);
+    z-index:-1;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.82rem;font-weight:600;color:var(--blue-deep);
+    background:#eaf2ff;border:1px solid #d3e6ff;
+    padding:7px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);}
+  h1{
+    font-size:clamp(2.2rem,4.6vw,3.4rem);
+    line-height:1.18;font-weight:700;
+    color:var(--ink);margin-bottom:20px;
+    letter-spacing:-0.01em;
+  }
+  h1 .hi{
+    background:linear-gradient(95deg,var(--blue-deep),var(--blue) 60%,var(--blue-bright));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{
+    font-size:1.08rem;line-height:1.75;color:#3a4554;
+    max-width:520px;margin-bottom:34px;
+  }
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:22px;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--blue);color:#fff;font-weight:700;font-size:1.02rem;
+    padding:15px 28px;border-radius:14px;
+    box-shadow:0 14px 28px -10px rgba(24,119,242,.65);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 32px -10px rgba(24,119,242,.75);}
+  .btn-primary svg{width:20px;height:20px;}
+  .btn-secondary{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:600;color:var(--blue-deep);
+    padding:15px 8px;border-bottom:2px solid transparent;
+    transition:border-color .2s ease;
+  }
+  .btn-secondary:hover{border-color:var(--blue-deep);}
+  .meta-row{display:flex;gap:22px;flex-wrap:wrap;font-size:.85rem;color:var(--grey);}
+  .meta-row span{display:flex;align-items:center;gap:6px;}
+  .meta-row svg{width:15px;height:15px;color:var(--blue);}
+
+  /* phone mock */
+  .phone-wrap{position:relative;display:flex;justify-content:center;}
+  .phone{
+    width:280px;border-radius:38px;
+    background:linear-gradient(160deg,#101a2c,#1c2942);
+    padding:10px;
+    box-shadow:0 40px 70px -30px rgba(11,28,55,.55), 0 0 0 1px rgba(255,255,255,.06) inset;
+    position:relative;
+  }
+  .phone-screen{
+    background:var(--paper);border-radius:30px;overflow:hidden;
+    aspect-ratio:9/19.5;position:relative;
+  }
+  .phone-notch{
+    position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:90px;height:22px;background:#101a2c;border-radius:0 0 14px 14px;z-index:5;
+  }
+  .screen-content{padding:34px 16px 16px;font-size:.62rem;}
+  .screen-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .screen-head .title{font-weight:700;color:var(--blue);font-size:.95rem;}
+  .badge-pill{
+    background:#fff7e6;border:1px solid #ffe2a8;color:#9a6b00;
+    font-size:.55rem;font-weight:600;padding:4px 9px;border-radius:999px;
+  }
+  .input-card{
+    background:var(--mist);border:1.5px solid var(--line);border-radius:14px;
+    padding:12px;margin-bottom:10px;font-size:.68rem;color:#22324a;line-height:1.5;
+  }
+  .mic-btn{
+    width:22px;height:22px;border-radius:50%;background:var(--blue);
+    display:flex;align-items:center;justify-content:center;float:right;
+  }
+  .ai-btn{
+    background:var(--blue);color:#fff;text-align:center;
+    border-radius:11px;padding:9px;font-size:.66rem;font-weight:700;margin-bottom:14px;
+  }
+  .tx-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:9px 0;border-bottom:1px solid var(--line);
+  }
+  .tx-left{display:flex;align-items:center;gap:8px;}
+  .tx-avatar{
+    width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.6rem;font-weight:700;
+  }
+  .tx-name{font-weight:600;font-size:.66rem;}
+  .tx-sub{font-size:.54rem;color:var(--grey);}
+  .tx-amt{font-weight:700;font-size:.68rem;}
+  .floating-card{
+    position:absolute;background:#fff;border-radius:16px;
+    box-shadow:0 18px 36px -14px rgba(15,27,45,.25);
+    padding:13px 16px;font-size:.72rem;font-weight:600;
+    display:flex;align-items:center;gap:10px;
+    border:1px solid var(--line);
+  }
+  .fc-1{top:18%;left:-58px;}
+  .fc-2{bottom:14%;right:-48px;}
+  .fc-icon{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;}
+
+  /* ---------- sections shared ---------- */
+  section{padding:96px 24px;}
+  .wrap{max-width:1120px;margin:0 auto;}
+  .section-head{max-width:620px;margin-bottom:54px;}
+  .section-eyebrow{
+    font-size:.8rem;font-weight:700;color:var(--blue);
+    letter-spacing:.04em;margin-bottom:12px;display:block;
+  }
+  .section-title{
+    font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;
+    line-height:1.3;color:var(--ink);margin-bottom:14px;
+  }
+  .section-sub{color:var(--grey);font-size:1.02rem;line-height:1.7;}
+
+  /* ---------- how it works ---------- */
+  .how{background:var(--mist);}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:30px 26px;position:relative;
+  }
+  .step-num{
+    font-family:'Manrope',sans-serif;font-weight:800;font-size:2.6rem;
+    color:#dde7f7;line-height:1;margin-bottom:14px;
+  }
+  .step h3{font-size:1.12rem;font-weight:700;margin-bottom:10px;color:var(--ink);}
+  .step p{color:var(--grey);font-size:.94rem;line-height:1.65;}
+  .step-quote{
+    margin-top:16px;background:var(--mist);border-radius:10px;
+    padding:10px 13px;font-size:.85rem;color:var(--blue-deep);font-weight:600;
+  }
+
+  /* ---------- features ---------- */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .feature{
+    border:1px solid var(--line);border-radius:18px;padding:28px 24px;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .feature:hover{transform:translateY(-4px);box-shadow:0 20px 36px -18px rgba(15,27,45,.18);border-color:#cfe1ff;}
+  .feature-icon{
+    width:46px;height:46px;border-radius:13px;
+    background:#eaf2ff;color:var(--blue);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .feature-icon svg{width:23px;height:23px;}
+  .feature h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;}
+  .feature p{font-size:.92rem;color:var(--grey);line-height:1.65;}
+
+  /* ---------- screenshots ---------- */
+  .shots-strip{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  }
+  .shot{
+    border-radius:22px;overflow:hidden;border:8px solid var(--ink);
+    background:var(--ink);box-shadow:0 24px 44px -22px rgba(15,27,45,.35);
+    aspect-ratio:9/19;
+  }
+  .shot img{width:100%;height:100%;object-fit:cover;}
+  .shot-cap{text-align:center;font-size:.85rem;font-weight:600;color:var(--grey);margin-top:14px;}
+
+  /* ---------- privacy ---------- */
+  .privacy{
+    background:linear-gradient(150deg,var(--blue-deep),var(--blue) 130%);
+    border-radius:28px;color:#fff;padding:56px 48px;
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .privacy::after{
+    content:'';position:absolute;width:340px;height:340px;border-radius:50%;
+    background:rgba(255,255,255,.07);top:-120px;right:-100px;
+  }
+  .privacy h2{font-size:1.7rem;font-weight:700;margin-bottom:16px;}
+  .privacy p{opacity:.92;line-height:1.75;font-size:1rem;}
+  .privacy-list{display:flex;flex-direction:column;gap:18px;}
+  .privacy-item{display:flex;gap:14px;align-items:flex-start;}
+  .privacy-item .pi-icon{
+    width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  }
+  .privacy-item .pi-icon svg{width:18px;height:18px;}
+  .privacy-item strong{display:block;font-size:.96rem;margin-bottom:3px;}
+  .privacy-item span{font-size:.86rem;opacity:.85;line-height:1.55;}
+
+  /* ---------- install ---------- */
+  .install{background:var(--mist);}
+  .install-card{
+    background:#fff;border-radius:24px;border:1px solid var(--line);
+    padding:44px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+  }
+  .install-steps{display:flex;flex-direction:column;gap:20px;}
+  .install-step{display:flex;gap:16px;align-items:flex-start;}
+  .install-step .num{
+    width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:.85rem;
+  }
+  .install-step strong{font-size:1rem;display:block;margin-bottom:3px;}
+  .install-step span{font-size:.88rem;color:var(--grey);line-height:1.6;}
+  .install-side{text-align:center;}
+  .install-side .btn-primary{margin-bottom:12px;width:100%;justify-content:center;}
+  .install-note{font-size:.78rem;color:var(--grey);max-width:200px;margin:0 auto;}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:44px 24px 36px;}
+  .footer-wrap{
+    max-width:1120px;margin:0 auto;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;
+  }
+  .footer-brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--blue-deep);}
+  .footer-links{display:flex;gap:24px;font-size:.9rem;color:var(--grey);}
+  .footer-links a:hover{color:var(--blue-deep);}
+  .footer-note{font-size:.8rem;color:#9aa6b4;width:100%;text-align:center;margin-top:24px;}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:48px;}
+    .phone-wrap{order:-1;margin-bottom:10px;}
+    .fc-1,.fc-2{display:none;}
+    .steps,.features-grid{grid-template-columns:1fr;}
+    .shots-strip{grid-template-columns:repeat(2,1fr);}
+    .privacy{grid-template-columns:1fr;padding:38px 28px;}
+    .install-card{grid-template-columns:1fr;text-align:center;}
+    .install-step{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><div class="brand-mark">হি</div>হিসাব</div>
+    <a href="#install" class="nav-cta">ডাউনলোড করুন</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg-glow"></div>
+  <div>
+    <span class="eyebrow"><span class="dot"></span>Gemini AI দ্বারা পরিচালিত</span>
+    <h1>মুখে বলুন, <span class="hi">হিসাব</span> নিজেই হয়ে যাবে।</h1>
+    <p class="lede">টাইপ করার বা ফর্ম পূরণ করার দিন শেষ। বাংলায় স্বাভাবিকভাবে বলুন বা লিখুন কী খরচ করলেন বা কত জমা পেলেন — বাকিটা AI বুঝে নিয়ে সাজিয়ে রাখবে।</p>
+    <div class="cta-row">
+      <a href="#install" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3v12" stroke-linecap="round"/></svg>
+        APK ডাউনলোড করুন
+      </a>
+      <a href="#how" class="btn-secondary">কীভাবে কাজ করে দেখুন →</a>
+    </div>
+    <div class="meta-row">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18"/></svg>Android</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4.5v9L12 22l-9-6.5v-9z"/></svg>সম্পূর্ণ ফ্রি</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4.5 8-12V5l-8-3-8 3v5c0 7.5 8 12 8 12z"/></svg>ডেটা থাকে আপনার ফোনেই</span>
+    </div>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <div class="screen-content">
+          <div class="screen-head">
+            <span class="title">হিসাব</span>
+            <span class="badge-pill">পার্সোনাল</span>
+          </div>
+          <div class="input-card">
+            ভাত, ডিম খেয়ে ৭০ টাকা খরচ করলাম
+            <div class="mic-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="11" height="11"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div class="ai-btn">⚡ AI বিশ্লেষণ ও যোগ করুন</div>
+
+          <div class="tx-row">
+            <div class="tx-left">
+              <div class="tx-avatar" style="background:#fde2e6;color:#e0334d;">ভ</div>
+              <div><div class="tx-name">ভাত</div><div class="tx-sub">খাবার</div></div>
+            </div>
+            <div class="tx-amt" style="color:#e0334d;">-৭০.০</div>
+          </div>
+          <div class="tx-row">
+            <div class="tx-left">
+              <div class="tx-avatar" style="background:#dcfce7;color:#16a34a;">বে</div>
+              <div><div class="tx-name">বেতন</div><div class="tx-sub">আয়</div></div>
+            </div>
+            <div class="tx-amt" style="color:#16a34a;">+৪০০০০.০</div>
+          </div>
+          <div class="tx-row" style="border-bottom:none;">
+            <div class="tx-left">
+              <div class="tx-avatar" style="background:#fde2e6;color:#e0334d;">রি</div>
+              <div><div class="tx-name">রিকশা ভাড়া</div><div class="tx-sub">যাতায়াত</div></div>
+            </div>
+            <div class="tx-amt" style="color:#e0334d;">-১০.০</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="floating-card fc-1">
+      <div class="fc-icon" style="background:#eaf2ff;color:#1877f2;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke-linecap="round"/></svg>
+      </div>
+      বলে দিলেই হবে
+    </div>
+    <div class="floating-card fc-2">
+      <div class="fc-icon" style="background:#dcfce7;color:#16a34a;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 22s8-4.5 8-12V5l-8-3-8 3v5c0 7.5 8 12 8 12z"/></svg>
+      </div>
+      নিট ব্যালেন্স: ৳২৮২২
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">কীভাবে কাজ করে</span>
+      <h2 class="section-title">তিনটি ধাপ, কোনো ফর্ম নেই</h2>
+      <p class="section-sub">প্রতিটা এন্ট্রির জন্য আলাদা আলাদা ফিল্ড পূরণ করতে হয় না — শুধু একটা বাক্য।</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num eng">01</div>
+        <h3>বলুন বা লিখুন</h3>
+        <p>মাইক্রোফোনে বলুন বা টাইপ করুন — যেভাবে স্বাভাবিকভাবে কথা বলেন।</p>
+        <div class="step-quote">"বাজার করে ৪০০ টাকা খরচ করলাম"</div>
+      </div>
+      <div class="step">
+        <div class="step-num eng">02</div>
+        <h3>AI বিশ্লেষণ করে</h3>
+        <p>Gemini AI পরিমাণ, আইটেম, উৎস এবং এটি আয় না খরচ — সব নিজেই বুঝে নেয়।</p>
+        <div class="step-quote">পরিমাণ: ৪০০ • ধরন: খরচ • ক্যাটাগরি: বাজার</div>
+      </div>
+      <div class="step">
+        <div class="step-num eng">03</div>
+        <h3>হিসাব আপডেট হয়</h3>
+        <p>নিশ্চিত করলেই ব্যালেন্স, ইতিহাস এবং সারসংক্ষেপ সাথে সাথে আপডেট হয়ে যায়।</p>
+        <div class="step-quote">নিট ব্যালেন্স স্বয়ংক্রিয়ভাবে হিসাব হয়</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">ফিচার</span>
+      <h2 class="section-title">যা যা থাকছে অ্যাপে</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke-linecap="round"/></svg></div>
+        <h3>ভয়েস ইনপুট</h3>
+        <p>টাইপ করার ঝামেলা ছাড়াই বাংলায় বলে দিলেই এন্ট্রি যুক্ত হয়ে যাবে।</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+        <h3>স্মার্ট AI বিশ্লেষণ</h3>
+        <p>প্রাকৃতিক ভাষা থেকে পরিমাণ, উৎস ও ক্যাটাগরি স্বয়ংক্রিয়ভাবে আলাদা করে।</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>আয়-ব্যয় লেজার</h3>
+        <p>কোনো বাজেট সেট করার প্রয়োজন নেই — জমা ও খরচ থেকে নিট ব্যালেন্স সরাসরি হিসাব হয়।</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16" /></svg></div>
+        <h3>একাধিক প্রোফাইল</h3>
+        <p>পার্সোনাল, বিজনেস, একাডেমিক — প্রতিটির হিসাব সম্পূর্ণ আলাদা থাকবে।</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5 4 8.5 8 10 4-1.5 8-5 8-10V6l-8-4z"/></svg></div>
+        <h3>আপনার নিজের API Key</h3>
+        <p>নিজের ফ্রি Gemini API Key যুক্ত করুন — কোনো শেয়ারড বা হার্ডকোডেড key নেই।</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a4 4 0 100-8 4 4 0 000 8z"/><path d="M3 12h2m14 0h2M12 3v2m0 14v2M5.6 5.6l1.4 1.4m10 10l1.4 1.4M18.4 5.6L17 7m-10 10l-1.4 1.4"/></svg></div>
+        <h3>ব্যাকআপ ও রিস্টোর</h3>
+        <p>এক ট্যাপে সব ডেটা এক্সপোর্ট করুন, আপডেটের পরও কিছু হারাবে না।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="privacy">
+      <div>
+        <h2>আপনার ডেটা আপনারই থাকে</h2>
+        <p>হিসাব কোনো কেন্দ্রীয় সার্ভারে আপনার তথ্য পাঠায় না। সবকিছু আপনার ডিভাইসেই সংরক্ষিত হয়, আপনার নিয়ন্ত্রণে।</p>
+      </div>
+      <div class="privacy-list">
+        <div class="privacy-item">
+          <div class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l9 4.5v9L12 22l-9-6.5v-9z"/></svg></div>
+          <div><strong>লোকাল স্টোরেজ</strong><span>সকল লেনদেন আপনার ফোনেই থাকে, কোনো ডাটাবেজ লাগে না।</span></div>
+        </div>
+        <div class="privacy-item">
+          <div class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <div><strong>আপনার নিজের API Key</strong><span>Key মাস্ক করে সংরক্ষিত থাকে, কারো সাথে শেয়ার হয় না।</span></div>
+        </div>
+        <div class="privacy-item">
+          <div class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><strong>কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই</strong><span>একটি ব্যক্তিগত প্রজেক্ট হিসেবে তৈরি, বিক্রির জন্য নয়।</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">ইনস্টলেশন</span>
+      <h2 class="section-title">ফোনে ইনস্টল করুন</h2>
+    </div>
+    <div class="install-card">
+      <div class="install-steps">
+        <div class="install-step">
+          <div class="num">১</div>
+          <div><strong>APK ডাউনলোড করুন</strong><span>নিচের বাটনে চাপ দিয়ে ফাইলটি ডাউনলোড করুন।</span></div>
+        </div>
+        <div class="install-step">
+          <div class="num">২</div>
+          <div><strong>"Unknown sources" অনুমতি দিন</strong><span>ফোনে প্রথমবার ইনস্টল করার সময় এই অনুমতি চাইবে, allow করুন।</span></div>
+        </div>
+        <div class="install-step">
+          <div class="num">৩</div>
+          <div><strong>Gemini API Key যুক্ত করুন</strong><span>সেটিংস থেকে নিজের ফ্রি Key যুক্ত করে অ্যাপ ব্যবহার শুরু করুন।</span></div>
+        </div>
+      </div>
+      <div class="install-side">
+        <a href="https://github.com/efaz-codes/hisab-app-bn/releases/download/v1.0/hisab.apk" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3v12" stroke-linecap="round"/></svg>
+          APK ডাউনলোড
+        </a>
+        <p class="install-note">Android 8.0+ প্রয়োজন। সম্পূর্ণ ফ্রি, কোনো Play Store লাগবে না।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-brand"><div class="brand-mark" style="width:28px;height:28px;font-size:.8rem;">হি</div>হিসাব</div>
+    <div class="footer-links">
+      <a href="https://github.com/efaz-codes" target="_blank">GitHub</a>
+      <a href="#features">ফিচার</a>
+      <a href="#install">ডাউনলোড</a>
+    </div>
+  </div>
+  <p class="footer-note eng">Built with Google AI Studio · A personal project by Efaz</p>
+</footer>
+
+</body>
+</html>
